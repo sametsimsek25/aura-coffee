@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aura Coffee & Roastery İletişim, Harita ve Masa Rezervasyonu sayfası.">
+  <title>İletişim & Rezervasyon | Aura Coffee & Roastery</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== Üst Bilgi Çubuğu (Canlı Hava Durumu API & Duyuru) ==================== -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="top-bar-left">
+        <span class="status-indicator"></span>
+        <span id="weatherStatus" class="weather-text">📍 Kadıköy Moda | Yükleniyor...</span>
+      </div>
+      <div class="top-bar-right">
+        <span>⚡ <strong>Galatasaray26</strong> koduyla %26 indirim fırsatı!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Üst Menü (Header & Nav) ==================== -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">☕</span>
+        <span>Aura Coffee</span>
+      </a>
+
+      <!-- Masaüstü & Mobil Navigasyon Bağlantıları -->
+      <nav id="navMenu" class="nav-menu">
+        <a href="index.html" class="nav-link">Ana Sayfa</a>
+        <a href="menu.html" class="nav-link">Menü & Sipariş</a>
+        <a href="contact.html" class="nav-link active">İletişim & Rezervasyon</a>
+      </nav>
+
+      <!-- Sağ Aksiyon Butonları -->
+      <div class="nav-actions">
+        <!-- Tema Değiştirme Butonu (Sıcak Dark Mode) -->
+        <button id="themeToggle" class="icon-btn" title="Temayı Değiştir" aria-label="Temayı Değiştir">🌙</button>
+
+        <!-- Kullanıcı Giriş / Profil Butonu -->
+        <div class="user-nav-wrapper">
+          <button id="authBtn" class="auth-nav-btn" title="Üye Girişi / Kayıt Ol" aria-label="Üye Girişi">
+            <span class="user-icon">👤</span>
+            <span id="authBtnText" class="auth-btn-text">Giriş Yap</span>
+          </button>
+          <!-- Profil Dropdown (Giriş yapıldığında) -->
+          <div id="userDropdown" class="user-dropdown">
+            <div class="user-dropdown-header">
+              <strong id="userDropdownName">Kahve Sever</strong>
+              <span class="user-badge-tag">⭐ Aura Club</span>
+            </div>
+            <div class="user-dropdown-perk">
+              🎁 <strong>%20 Hoş Geldin İndirimi</strong> tanımlı!
+            </div>
+            <div class="user-dropdown-points">
+              ☕ Toplam Puanınız: <strong id="userTotalPoints">0</strong> Puan
+            </div>
+            <button id="logoutBtn" class="dropdown-logout-btn">Çıkış Yap 🚪</button>
+          </div>
+        </div>
+
+        <!-- Sepet Butonu -->
+        <button id="cartBtn" class="icon-btn" title="Sepetim" aria-label="Sepeti Aç">
+          🛒
+          <span class="cart-count">0</span>
+        </button>
+
+        <!-- Mobil Menü Hamburger Butonu -->
+        <button id="mobileToggle" class="mobile-toggle" aria-label="Menüyü Aç/Kapat">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Ana İçerik ==================== -->
+  <main>
+    <section class="section">
+      <div class="container">
+        <!-- Başlık ve Açıklama -->
+        <div class="section-header">
+          <span class="section-badge">Bize Ulaşın</span>
+          <h1 class="section-title">Masa Rezervasyonu & Konum</h1>
+          <p class="section-subtitle">
+            Kadıköy Moda'nın dingin atmosferinde kahvenizi yudumlamak için önceden masa ayırtabilir veya haritadan konumumuza göz atabilirsiniz.
+          </p>
+        </div>
+
+        <!-- Kafe Canlı Durum ve Çalışma Alanı Bilgi Kartı -->
+        <div class="cafe-status-banner">
+          <div class="status-col">
+            <span class="status-col-icon">🟢</span>
+            <div>
+              <h4>Doluluk Oranı: %45</h4>
+              <p>Şu an sakin, rahatça masa bulabilirsiniz.</p>
+            </div>
+          </div>
+          <div class="status-col">
+            <span class="status-col-icon">📶</span>
+            <div>
+              <h4>120 Mbps Fiber Wi-Fi</h4>
+              <p>Hızlı ve kesintisiz internet bağlantısı.</p>
+            </div>
+          </div>
+          <div class="status-col">
+            <span class="status-col-icon">🔌</span>
+            <div>
+              <h4>Priz & Çalışma Masaları</h4>
+              <p>Tüm masalarımızda priz ve USB portu mevcut.</p>
+            </div>
+          </div>
+          <div class="status-col">
+            <span class="status-col-icon">🐾</span>
+            <div>
+              <h4>Pet-Friendly Kafe</h4>
+              <p>Tüylü dostlarınızla birlikte misafirimiz olun.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Sol Kolon: İletişim, Ulaşım Bilgileri ve İNTERAKTİF HARİTA -->
+          <aside class="contact-info-card">
+            <h3>Atölyemize Bekliyoruz</h3>
+            
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div class="info-text">
+                <h4>Adresimiz</h4>
+                <p>Moda Caddesi No: 42, Caferağa, Kadıköy / İstanbul</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div class="info-text">
+                <h4>Telefon</h4>
+                <p>(0212) 555 01 92</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">✉️</div>
+              <div class="info-text">
+                <h4>E-Posta</h4>
+                <p>rezervasyon@auracoffee.com</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">⏰</div>
+              <div class="info-text">
+                <h4>Hizmet Saatleri</h4>
+                <p>Hafta içi: 08:00 – 22:30<br>Hafta sonu: 09:00 – 23:00</p>
+              </div>
+            </div>
+
+            <!-- İnteraktif Google Maps Çerçevesi -->
+            <div class="map-container">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.6661159842404!2d29.02534577653556!3d40.98871692062402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab860a92f0269%3A0xe5a22830f6556e43!2sModa%20Cd.%2C%20Kad%C4%B1k%C3%B6y%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Aura Coffee Moda Konumu">
+              </iframe>
+            </div>
+
+            <!-- Özellik Rozetleri -->
+            <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <span class="section-badge" style="margin-bottom: 0;">🐾 %100 Pet-Friendly</span>
+              <span class="section-badge" style="margin-bottom: 0;">⚡ 500 Mbps Fiber Wi-Fi</span>
+              <span class="section-badge" style="margin-bottom: 0;">🌱 Vegan Alternatifler</span>
+            </div>
+          </aside>
+
+          <!-- Sağ Kolon: Rezervasyon ve Mesaj Formu (JS Doğrulamalı) -->
+          <section class="form-card" aria-label="Rezervasyon Formu">
+            <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 25px;">
+              Ücretsiz Masa Ayırtın 📅
+            </h3>
+
+            <!-- Başarı Bildirimi (JS ile dinamik açılır) -->
+            <div id="formSuccess" class="alert alert-success" role="alert"></div>
+
+            <form id="reservationForm" novalidate>
+              <div class="form-group">
+                <label for="fullName" class="form-label">Adınız ve Soyadınız *</label>
+                <input type="text" id="fullName" class="form-control" placeholder="Örn: Caner Deniz" required>
+                <div class="error-text">Ad Soyad en az 3 karakterden oluşmalıdır.</div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email" class="form-label">E-Posta Adresiniz *</label>
+                  <input type="email" id="email" class="form-control" placeholder="caner@example.com" required>
+                  <div class="error-text">Geçerli bir e-posta adresi giriniz.</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone" class="form-label">Telefon Numaranız *</label>
+                  <input type="tel" id="phone" class="form-control" placeholder="05551234567" required>
+                  <div class="error-text">10-11 haneli telefon numarası giriniz.</div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="guests" class="form-label">Kişi Sayısı *</label>
+                  <select id="guests" class="form-control" required>
+                    <option value="">Seçiniz...</option>
+                    <option value="1">1 Kişi</option>
+                    <option value="2">2 Kişi</option>
+                    <option value="3">3 Kişi</option>
+                    <option value="4">4 Kişi</option>
+                    <option value="5+">5 Kişi ve üzeri</option>
+                  </select>
+                  <div class="error-text">Lütfen kişi sayısını seçiniz.</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="resDate" class="form-label">Tarih *</label>
+                  <input type="date" id="resDate" class="form-control" required>
+                  <div class="error-text">Lütfen bir tarih seçiniz.</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="resTime" class="form-label">Tercih Edilen Saat Aralığı</label>
+                <select id="resTime" class="form-control">
+                  <option value="10:00 - 12:00">10:00 - 12:00 (Sabah Kahvesi)</option>
+                  <option value="12:00 - 15:00">12:00 - 15:00 (Öğle Molası)</option>
+                  <option value="15:00 - 18:00">15:00 - 18:00 (Çalışma & Toplantı)</option>
+                  <option value="18:00 - 21:30" selected>18:00 - 21:30 (Akşam Sohbeti)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="notes" class="form-label">Özel İstek / Masa Tercihi</label>
+                <textarea id="notes" class="form-control" rows="3" placeholder="Pencere kenarı masa, prizli çalışma alanı, bebek koltuğu veya kutlama notunuzu yazabilirsiniz."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1rem;">
+                Rezervasyon Talebini Onayla 📅
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ÖZELLEŞTİRME MODALI (Boyut & Süt) ==================== -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="customize-modal" role="dialog" aria-modal="true" aria-labelledby="modalProdTitle">
+      <div class="modal-header">
+        <h3>Lezzeti Özelleştir ☕</h3>
+        <button id="closeModal" class="close-modal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-prod-summary">
+          <img id="modalProdImg" src="" alt="Ürün" class="modal-prod-img">
+          <div>
+            <h4 id="modalProdTitle" style="font-size: 1.1rem; font-weight: 700;">Kahve</h4>
+            <div style="font-size: 0.88rem; color: var(--text-muted);">Başlangıç: <span id="modalBasePrice" style="font-weight: 700; color: var(--primary-color);">0 ₺</span></div>
+          </div>
+        </div>
+
+        <!-- Boyut Seçimi -->
+        <div class="opt-group">
+          <div class="opt-group-title">1. Bardak Boyutu Seçiniz:</div>
+          <div class="opt-chips">
+            <div class="opt-chip size-chip active" data-extra="0" data-name="Küçük Boy (Tall)">Küçük Boy (+0 ₺)</div>
+            <div class="opt-chip size-chip" data-extra="20" data-name="Orta Boy (Grande)">Orta Boy (+20 ₺)</div>
+            <div class="opt-chip size-chip" data-extra="35" data-name="Büyük Boy (Venti)">Büyük Boy (+35 ₺)</div>
+          </div>
+        </div>
+
+        <!-- Süt Tercihi (İçecekler için) -->
+        <div id="milkGroup" class="opt-group">
+          <div class="opt-group-title">2. Süt Tercihiniz:</div>
+          <div class="opt-chips">
+            <div class="opt-chip milk-chip active" data-extra="0" data-name="Standart Süt">Standart İnek Sütü (+0 ₺)</div>
+            <div class="opt-chip milk-chip" data-extra="25" data-name="Yulaf Sütü">Bitkisel Yulaf Sütü (+25 ₺)</div>
+            <div class="opt-chip milk-chip" data-extra="25" data-name="Badem Sütü">Doğal Badem Sütü (+25 ₺)</div>
+            <div class="opt-chip milk-chip" data-extra="10" data-name="Laktozsuz Süt">Laktozsuz Süt (+10 ₺)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Toplam Birim Fiyat:</div>
+          <div id="modalCalcPrice" class="modal-price-calc">0 ₺</div>
+        </div>
+        <button id="confirmCustomizeBtn" class="btn btn-primary">Sepete Ekle +</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Sepet Çekmecesi & Kupon Kodu ==================== -->
+  <div id="cartOverlay" class="cart-overlay"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Sipariş Sepeti">
+    <div class="cart-header">
+      <h3>Sipariş Sepetim 🛒</h3>
+      <button id="closeCart" class="close-cart" aria-label="Sepeti Kapat">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <!-- JavaScript ile doldurulacaktır -->
+    </div>
+    <div class="cart-footer">
+      <!-- Kupon Kodu Uygulama Alanı -->
+      <div class="coupon-box">
+        <input type="text" id="couponInput" class="coupon-input" placeholder="Kupon Kodu (Örn: Galatasaray26)">
+        <button id="applyCouponBtn" class="btn btn-outline coupon-btn">Uygula</button>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 6px;">
+        <span>Ara Toplam:</span>
+        <span id="cartSubtotal">0 ₺</span>
+      </div>
+
+      <div id="discountRow" class="discount-row" style="display: none;">
+        <span>İndirim Tutarı:</span>
+        <span id="discountAmount">-0 ₺</span>
+      </div>
+
+      <div class="cart-total-row">
+        <span>Ödenecek Tutar:</span>
+        <span id="cartTotal">0 ₺</span>
+      </div>
+
+      <button id="checkoutBtn" class="btn btn-primary" style="width: 100%;">
+        Siparişi Onayla ✨
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== Alt Bilgi (Footer) ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="color: #fff; margin-bottom: 12px;">
+            <span class="logo-icon">☕</span>
+            <span>Aura Coffee</span>
+          </div>
+          <p>
+            Özel kavrum kahve çekirdekleri, sıcak fırın lezzetleri ve samimi ortamıyla gününüze keyif katıyoruz.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link" title="Instagram" aria-label="Instagram">📸</a>
+            <a href="#" class="social-link" title="Twitter" aria-label="Twitter">🐦</a>
+            <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn">💼</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hızlı Bağlantılar</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="menu.html">Menü & Sipariş</a></li>
+            <li><a href="contact.html">İletişim & Rezervasyon</a></li>
+            <li><a href="images/index.html">Görsel Medya Kataloğu</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Çalışma Saatleri</h4>
+          <ul class="footer-links">
+            <li>Pzt - Cuma: 08:00 - 22:30</li>
+            <li>Cumartesi: 09:00 - 23:00</li>
+            <li>Pazar: 09:30 - 22:00</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Adres & İletişim</h4>
+          <ul class="footer-links">
+            <li>📍 Moda Cad. No: 42, Kadıköy / İstanbul</li>
+            <li>📞 (0212) 555 01 92</li>
+            <li>✉️ info@auracoffee.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Coffee & Roastery. MBLP213 Web Programlama Dönem Sonu Projesi &bull; Samet Şimşek (251030097). Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SİPARİŞ ONAY VE YAZDIRILABİLİR FİŞ MODALI ==================== -->
+  <div id="receiptOverlay" class="modal-overlay">
+    <div class="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+      <div class="receipt-header">
+        <div class="receipt-brand">
+          <span style="font-size: 2rem;">☕</span>
+          <div>
+            <h2 id="receiptTitle">Aura Coffee & Roastery</h2>
+            <p>Moda Cd. No:42, Kadıköy / İstanbul &bull; (0212) 555 01 92</p>
+          </div>
+        </div>
+        <button id="closeReceiptBtn" class="close-modal" aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="receipt-body">
+        <div class="receipt-badge-success">
+          <span>✓</span> Siparişiniz Başarıyla Alındı & Hazırlanıyor
+        </div>
+
+        <div class="receipt-meta">
+          <div>
+            <span style="display: block; font-size: 0.78rem; color: var(--text-muted);">Sipariş Kodu:</span>
+            <strong id="receiptOrderCode">#AURA-2026-8491</strong>
+          </div>
+          <div style="text-align: right;">
+            <span style="display: block; font-size: 0.78rem; color: var(--text-muted);">Tarih & Saat:</span>
+            <strong id="receiptDate">25.11.2026 14:30</strong>
+          </div>
+        </div>
+
+        <!-- Üye Sipariş ve Puan Bilgisi -->
+        <div id="receiptMemberRow" class="receipt-member-badge" style="display: none;">
+          <span>⭐ Aura Club Üyesi: <strong id="receiptMemberName">Kahve Sever</strong></span>
+          <span style="color: var(--secondary-color); font-weight: 700;">+<span id="receiptEarnedPoints">0</span> Kahve Puanı Kazanıldı! 🎉</span>
+        </div>
+
+        <div class="receipt-table-wrap">
+          <table class="receipt-table">
+            <thead>
+              <tr>
+                <th>Ürün</th>
+                <th>Özellik</th>
+                <th>Adet</th>
+                <th style="text-align: right;">Tutar</th>
+              </tr>
+            </thead>
+            <tbody id="receiptTableBody">
+              <!-- JavaScript ile doldurulur -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="receipt-summary">
+          <div class="receipt-row">
+            <span>Ara Toplam:</span>
+            <span id="receiptSubtotal">0 ₺</span>
+          </div>
+          <div id="receiptDiscountRow" class="receipt-row discount" style="display: none;">
+            <span>İndirim Tutarı (<span id="receiptCouponName">Galatasaray26</span>):</span>
+            <span id="receiptDiscount">-0 ₺</span>
+          </div>
+          <div class="receipt-row total">
+            <span>Ödenen Tutar:</span>
+            <span id="receiptTotal">0 ₺</span>
+          </div>
+        </div>
+
+        <div class="receipt-footer-note">
+          <p>Bizi tercih ettiğiniz için teşekkür ederiz! Afiyet olsun. ☕</p>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Fişinizi kaydederek siparişinizi teslim alırken baristamıza gösterebilirsiniz.</p>
+        </div>
+      </div>
+
+      <div class="receipt-actions no-print">
+        <button id="printReceiptBtn" class="btn btn-outline">
+          🖨️ Fişi Yazdır / PDF İndir
+        </button>
+        <button id="doneReceiptBtn" class="btn btn-primary">
+          Yeni Sipariş Ver ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== KULLANICI GİRİŞ & KAYIT OL MODALI (Aura Club) ==================== -->
+  <div id="authModalOverlay" class="modal-overlay">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Aura Club Kahve Kulübü ☕</h3>
+        <button id="closeAuthModal" class="close-modal" aria-label="Kapat">✕</button>
+      </div>
+
+      <!-- Hoş Geldin İndirimi Duyuru Bandı -->
+      <div class="auth-promo-banner">
+        <span class="auth-promo-icon">🎁</span>
+        <div>
+          <strong style="display: block; font-size: 0.92rem; color: var(--primary-color);">Yeni Üyelere Özel Fırsat!</strong>
+          <p style="font-size: 0.8rem; margin: 0; color: var(--text-muted);">
+            Hemen kayıt olun, ilk siparişinizde anında geçerli <strong>%20 Hoş Geldin İndirimi</strong> kazanın!
+          </p>
+        </div>
+      </div>
+
+      <!-- Giriş & Kayıt Tab Butonları -->
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab-btn active" type="button">Giriş Yap</button>
+        <button id="tabRegister" class="auth-tab-btn" type="button">Kayıt Ol ✨</button>
+      </div>
+
+      <!-- 1. Giriş Yap Formu -->
+      <form id="loginForm" class="auth-form active">
+        <div class="form-group">
+          <label for="loginEmail" class="form-label">E-Posta Adresi</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="ornek@mail.com" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Şifre</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Giriş Yap ☕</button>
+        <p class="auth-switch-text">
+          Henüz hesabınız yok mu? <a href="#" id="switchToRegister">Hemen Kayıt Olun & %20 İndirim Kazanın</a>
+        </p>
+      </form>
+
+      <!-- 2. Kayıt Ol Formu -->
+      <form id="registerForm" class="auth-form">
+        <div class="form-group">
+          <label for="regName" class="form-label">Ad Soyad</label>
+          <input type="text" id="regName" class="form-control" placeholder="Adınız Soyadınız" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmail" class="form-label">E-Posta Adresi</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="ornek@mail.com" required>
+        </div>
+        <div class="form-group">
+          <label for="regPhone" class="form-label">Telefon Numarası</label>
+          <input type="tel" id="regPhone" class="form-control" placeholder="0555 123 45 67">
+        </div>
+        <div class="form-group">
+          <label for="regPassword" class="form-label">Şifre Belirleyin (En az 6 karakter)</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Ücretsiz Kayıt Ol & %20 İndirimi Kap 🎉</button>
+        <p class="auth-switch-text">
+          Zaten üye misiniz? <a href="#" id="switchToLogin">Giriş Yapın</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sayfa Başına Dön Butonu -->
+  <button id="scrollTopBtn" class="scroll-top-btn" title="Sayfa Başına Dön" aria-label="Yukarı Çık">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7b4324"/>
+      <stop offset="100%" stop-color="#c48044"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="url(#grad)"/>
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#fbf7f2" stroke-width="3" stroke-dasharray="6,4"/>
+  <!-- Fincan Gövdesi -->
+  <path d="M 55 85 L 145 85 C 145 130, 130 145, 100 145 C 70 145, 55 130, 55 85 Z" fill="#fbf7f2"/>
+  <!-- Kulp -->
+  <path d="M 140 95 C 160 95, 160 125, 140 125" fill="none" stroke="#fbf7f2" stroke-width="8" stroke-linecap="round"/>
+  <!-- Tabak -->
+  <ellipse cx="100" cy="152" rx="55" ry="8" fill="#fbf7f2"/>
+  <!-- Buhar Dalgaları -->
+  <path d="M 80 75 Q 85 62, 80 50" fill="none" stroke="#fbf7f2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 100 75 Q 105 60, 100 45" fill="none" stroke="#fbf7f2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 120 75 Q 125 62, 120 50" fill="none" stroke="#fbf7f2" stroke-width="4" stroke-linecap="round"/>
+</svg>

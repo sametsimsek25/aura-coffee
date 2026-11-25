@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aura Coffee & Roastery - Taze çekilmiş özel nitelikli kahveler ve el yapımı sıcak fırın lezzetleri.">
+  <title>Aura Coffee & Roastery | Butik Kahve Evi & Roastery</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== Üst Bilgi Çubuğu (Canlı Hava Durumu API & Duyuru) ==================== -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="top-bar-left">
+        <span class="status-indicator"></span>
+        <span id="weatherStatus" class="weather-text">📍 Kadıköy Moda | Yükleniyor...</span>
+      </div>
+      <div class="top-bar-right">
+        <span>⚡ <strong>Galatasaray26</strong> koduyla %26 indirim fırsatı!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Üst Menü (Header & Nav) ==================== -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">☕</span>
+        <span>Aura Coffee</span>
+      </a>
+
+      <!-- Navigasyon Bağlantıları -->
+      <nav id="navMenu" class="nav-menu">
+        <a href="index.html" class="nav-link active">Ana Sayfa</a>
+        <a href="menu.html" class="nav-link">Menü & Sipariş</a>
+        <a href="contact.html" class="nav-link">İletişim & Rezervasyon</a>
+      </nav>
+
+      <!-- Sağ Aksiyon Butonları -->
+      <div class="nav-actions">
+        <!-- Tema Değiştirme Butonu (Sıcak Dark Mode) -->
+        <button id="themeToggle" class="icon-btn" title="Temayı Değiştir" aria-label="Temayı Değiştir">🌙</button>
+
+        <!-- Kullanıcı Giriş / Profil Butonu -->
+        <div class="user-nav-wrapper">
+          <button id="authBtn" class="auth-nav-btn" title="Üye Girişi / Kayıt Ol" aria-label="Üye Girişi">
+            <span class="user-icon">👤</span>
+            <span id="authBtnText" class="auth-btn-text">Giriş Yap</span>
+          </button>
+          <!-- Profil Dropdown (Giriş yapıldığında) -->
+          <div id="userDropdown" class="user-dropdown">
+            <div class="user-dropdown-header">
+              <strong id="userDropdownName">Kahve Sever</strong>
+              <span class="user-badge-tag">⭐ Aura Club</span>
+            </div>
+            <div class="user-dropdown-perk">
+              🎁 <strong>%20 Hoş Geldin İndirimi</strong> tanımlı!
+            </div>
+            <div class="user-dropdown-points">
+              ☕ Toplam Puanınız: <strong id="userTotalPoints">0</strong> Puan
+            </div>
+            <button id="logoutBtn" class="dropdown-logout-btn">Çıkış Yap 🚪</button>
+          </div>
+        </div>
+
+        <!-- Sepet Butonu -->
+        <button id="cartBtn" class="icon-btn" title="Sepetim" aria-label="Sepeti Aç">
+          🛒
+          <span class="cart-count">0</span>
+        </button>
+
+        <!-- Mobil Menü Hamburger Butonu -->
+        <button id="mobileToggle" class="mobile-toggle" aria-label="Menüyü Aç/Kapat">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Ana İçerik ==================== -->
+  <main>
+    <!-- Hero Bölümü -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="section-badge">Özel Kavrum Butik Roastery</span>
+          <h1 class="hero-title">Günün İlk Kahvesi, En Sıcak <span>Tutkunuz</span> Olsun.</h1>
+          <p class="hero-description">
+            Dünyanın en seçkin yaylalarından toplanan %100 Arabica çekirdeklerini, 
+            atölyemizde ustalıkla kavuruyor ve taptaze fırın lezzetleriyle fincanınıza taşıyoruz.
+          </p>
+          <div class="hero-btns">
+            <a href="menu.html" class="btn btn-primary">Menüyü Keşfet ☕</a>
+            <a href="#coffeeQuiz" class="btn btn-outline">Kahveni Bul 🎯</a>
+          </div>
+
+          <!-- İstatistikler -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h3>52+</h3>
+              <p>Özel Reçete</p>
+            </div>
+            <div class="stat-item">
+              <h3>%100</h3>
+              <p>Nitelikli Arabica</p>
+            </div>
+            <div class="stat-item">
+              <h3>4.9★</h3>
+              <p>Misafir Puanı</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" 
+               alt="Aura Coffee Barista" class="hero-img">
+          <div class="hero-card-float">
+            <span>☕</span>
+            <div>
+              <h4>Taze Butik Kavrum</h4>
+              <p>Haftalık Kolombiya & Etiyopya Hasadı</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Neden Aura Coffee? (Özellikler) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Felsefemiz</span>
+          <h2 class="section-title">Her Damlada Kahve Tutkusu</h2>
+          <p class="section-subtitle">
+            Doğallıktan ödün vermeden, kahvenin kendi zengin meyvemsi ve çikolatamsı gövdesini öne çıkaran özel profille kavuruyoruz.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🌱</div>
+            <h3 class="feature-title">Doğrudan Ticaret (Direct Trade)</h3>
+            <p class="feature-desc">Etiyopya, Guatemala ve Ruanda'daki bağımsız üreticilerden doğrudan adil ticaretle temin edilen çekirdekler.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🔥</div>
+            <h3 class="feature-title">Usta Kavrum & Profilleme</h3>
+            <p class="feature-desc">Her çekirdeğin kendine has aroma karakterini zirveye çıkaran haftalık butik kavrum aşamaları.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🥐</div>
+            <h3 class="feature-title">El Yapımı Fırın Lezzetleri</h3>
+            <p class="feature-desc">Fransız tereyağlı kruvasanlar, San Sebastian ve fıstıklı kruvasan rulolar her sabah taze pişirilir.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🐾</div>
+            <h3 class="feature-title">Pet-Friendly & Çalışma Alanı</h3>
+            <p class="feature-desc">Evcil dostlarınızla rahat edebileceğiniz, yüksek hızlı Wi-Fi ve geniş çalışma masalarına sahip ferah mekan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- YENİ BÖLÜM 1: Kahve Serüvenimiz (Timeline) -->
+    <section class="section timeline-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Yolculuk</span>
+          <h2 class="section-title">Çiftlikten Fincanınıza Kahve Serüveni</h2>
+          <p class="section-subtitle">
+            Bir bardak Aura Coffee'nin arkasında 4 aşamalı titiz ve tutkulu bir zanaat yatar.
+          </p>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="timeline-step">
+            <div class="timeline-num">01</div>
+            <h3 class="timeline-title">Hasat & Seçim</h3>
+            <p class="timeline-desc">Yüksek rakımlı yaylalarda sadece tam olgunlaşmış kırmızı kahve meyveleri elle özenle toplanır.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="timeline-num">02</div>
+            <h3 class="timeline-title">Özel Atölye Kavrumu</h3>
+            <p class="timeline-desc">Çekirdeğin asidite dengesini ve çikolatamsı aromalarını korumak için özenle kavrulur.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="timeline-num">03</div>
+            <h3 class="timeline-title">Dinlendirme & Degazaj</h3>
+            <p class="timeline-desc">Kavrum sonrası açığa çıkan gazların dengelenmesi için çekirdekler 10 gün kontrollü odada dinlendirilir.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="timeline-num">04</div>
+            <h3 class="timeline-title">Usta Demleme</h3>
+            <p class="timeline-desc">V60, Chemex, Cold Brew veya espresso makinelerinde 93°C su sıcaklığıyla fincanınıza sunulur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YENİ BÖLÜM 2: "Sana Özel Kahve Bul" Testi (Mini Quiz) -->
+    <section id="coffeeQuiz" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">İnteraktif Öneri</span>
+          <h2 class="section-title">Damak Zevkine Uygun Kahveyi Keşfet</h2>
+          <p class="section-subtitle">
+            3 kısa soruya cevap verin, barista algoritmamız menümüzdeki 52 lezzet arasından size en uygun olanı bulsun.
+          </p>
+        </div>
+
+        <div class="quiz-wrapper">
+          <div class="quiz-step-indicator">
+            <span>Aura Kahve Testi</span>
+            <span>Adım 1 / 3</span>
+          </div>
+          <div class="quiz-progress-bar">
+            <div id="quizProgressFill" class="quiz-progress-fill"></div>
+          </div>
+
+          <!-- Soru 1 -->
+          <div class="quiz-question-card active" data-step="1">
+            <h3 class="quiz-question-title">1. Bugün canınız nasıl bir kahve çekiyor?</h3>
+            <div class="quiz-options">
+              <button class="quiz-btn-option" data-question="1" data-value="sicak">
+                <span>☕ Sıcak, buharı üstünde ve rahatlatıcı</span>
+                <span>→</span>
+              </button>
+              <button class="quiz-btn-option" data-question="1" data-value="soguk">
+                <span>🧊 Buz gibi ferahlatıcı ve enerjik</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Soru 2 -->
+          <div class="quiz-question-card" data-step="2">
+            <h3 class="quiz-question-title">2. Kahvenizde sertlik derecesi tercihiniz nedir?</h3>
+            <div class="quiz-options">
+              <button class="quiz-btn-option" data-question="2" data-value="hafif">
+                <span>🥛 Bol sütlü, yumuşak ve kadifemsi</span>
+                <span>→</span>
+              </button>
+              <button class="quiz-btn-option" data-question="2" data-value="dengeli">
+                <span>⚖️ Dengeli, kahve tadı belirgin ama rahat içimli</span>
+                <span>→</span>
+              </button>
+              <button class="quiz-btn-option" data-question="2" data-value="sert">
+                <span>⚡ Sert, yoğun gövdeli ve uyandırıcı</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Soru 3 -->
+          <div class="quiz-question-card" data-step="3">
+            <h3 class="quiz-question-title">3. Hangi aroma notalarını daha çok seversiniz?</h3>
+            <div class="quiz-options">
+              <button class="quiz-btn-option" data-question="3" data-value="klasik">
+                <span>🌰 Klasik fındık, kakao ve kavrulmuş badem</span>
+                <span>→</span>
+              </button>
+              <button class="quiz-btn-option" data-question="3" data-value="tatli">
+                <span>🍯 Karamel, vanilya ve tatlı çikolata esintileri</span>
+                <span>→</span>
+              </button>
+              <button class="quiz-btn-option" data-question="3" data-value="meyvemsi">
+                <span>🍊 Narenciye, yasemin ve taze meyve asiditesi</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Sonuç Kartı -->
+          <div id="quizResultCard" class="quiz-result-card">
+            <span class="section-badge">✨ Sana Özel Barista Önerisi</span>
+            <div class="quiz-result-box">
+              <img id="quizResultImg" src="" alt="Önerilen Kahve" class="quiz-result-img">
+              <div>
+                <h3 id="quizResultTitle" style="font-size: 1.3rem; margin-bottom: 6px;">Kahve Başlığı</h3>
+                <p id="quizResultDesc" style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;"></p>
+                <div id="quizResultPrice" style="font-size: 1.25rem; font-weight: 800; color: var(--primary-color);">0 ₺</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+              <button id="quizAddBtn" class="btn btn-primary">Özelleştir & Sepete Ekle 🛒</button>
+              <button id="quizRestartBtn" class="btn btn-outline">Testi Tekrar Çöz ↺</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öne Çıkan Seçkiler Bölümü -->
+    <section class="section" style="background: rgba(45, 90, 67, 0.03);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">İmza Seçkiler</span>
+          <h2 class="section-title">En Çok Tercih Edilen Lezzetler</h2>
+          <p class="section-subtitle">Aura Coffee misafirlerinin vazgeçemediği imza tatlar.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card" style="text-align: left; padding: 22px;">
+            <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80" 
+                 alt="Cold Brew" style="border-radius: var(--radius-sm); margin-bottom: 16px; height: 180px; width: 100%; object-fit: cover;">
+            <span class="product-tag" style="position: static; display: inline-block; margin-bottom: 8px;">Soğuk Kahve</span>
+            <h3 class="feature-title">Cold Brew Özel Demleme</h3>
+            <p class="feature-desc">20 saat boyunca yavaşça damıtılan ipeksi ve meyvemsi gövdeye sahip soğuk kahve.</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+              <span style="font-weight: 800; color: var(--primary-color); font-size: 1.25rem;">150 ₺</span>
+              <button class="btn btn-primary btn-sm" onclick="openCustomizationModal(21)">Özelleştir +</button>
+            </div>
+          </article>
+
+          <article class="feature-card" style="text-align: left; padding: 22px;">
+            <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=500&q=80" 
+                 alt="Caffe Latte" style="border-radius: var(--radius-sm); margin-bottom: 16px; height: 180px; width: 100%; object-fit: cover;">
+            <span class="product-tag" style="position: static; display: inline-block; margin-bottom: 8px;">Sıcak Kahve</span>
+            <h3 class="feature-title">Kadife Dokulu Latte</h3>
+            <p class="feature-desc">Mükemmel mikro köpük ve tek köken espresso buluşması.</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+              <span style="font-weight: 800; color: var(--primary-color); font-size: 1.25rem;">135 ₺</span>
+              <button class="btn btn-primary btn-sm" onclick="openCustomizationModal(7)">Özelleştir +</button>
+            </div>
+          </article>
+
+          <article class="feature-card" style="text-align: left; padding: 22px;">
+            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=500&q=80" 
+                 alt="San Sebastian Cheesecake" style="border-radius: var(--radius-sm); margin-bottom: 16px; height: 180px; width: 100%; object-fit: cover;">
+            <span class="product-tag" style="position: static; display: inline-block; margin-bottom: 8px;">Tatlı</span>
+            <h3 class="feature-title">San Sebastian Cheesecake</h3>
+            <p class="feature-desc">Akışkan kıvamlı peynir dolgulu, karamelize yanık fırın lezzeti.</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+              <span style="font-weight: 800; color: var(--primary-color); font-size: 1.25rem;">220 ₺</span>
+              <button class="btn btn-primary btn-sm" onclick="openCustomizationModal(37)">Ekle +</button>
+            </div>
+          </article>
+        </div>
+
+        <div style="text-align: center; margin-top: 45px;">
+          <a href="menu.html" class="btn btn-primary">52 Çeşitlik Menünün Tamamını İnceleyin →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- YENİ BÖLÜM 3: Sıkça Sorulan Sorular (Accordion) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Merak Edilenler</span>
+          <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+          <p class="section-subtitle">Aura Coffee hakkında bilmek istediğiniz tüm detaylar.</p>
+        </div>
+
+        <div class="faq-wrapper">
+          <div class="faq-item active">
+            <div class="faq-header">
+              <span>Paket kahve çekirdeği satışı yapıyor musunuz?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-body">
+              Evet! Haftalık olarak taze kavurduğumuz tek kökenli çekirdeklerimizi (Etiyopya, Kolombiya, Guatemala) 250gr ve 1kg kilitli valfli paketlerde satın alabilirsiniz. İsteğinize göre evinizdeki demleme ekipmanına (French Press, V60, Espresso vb.) uygun mikronda ücretsiz öğütüyoruz.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <span>Bitkisel süt veya glütensiz seçenekleriniz var mı?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-body">
+              Tüm kahvelerimizi dilediğiniz takdirde yulaf sütü, badem sütü veya laktozsuz süt ile sipariş verebilirsiniz. Ayrıca unsuz ve glütensiz San Sebastian alternatiflerimiz ile vegan raw barlarımız vitrinimizde günlük yer alır.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <span>Kafenize evcil hayvan getirebilir miyiz?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-body">
+              Kesinlikle evet! Aura Coffee %100 pet-friendly bir mekandır. Patili dostlarınız için taze su kaplarımız ve organik köpek bisküvilerimiz daima hazırdır.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <span>Ders çalışmak veya uzaktan çalışmak için uygun ortam var mı?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-body">
+              Kafemizin üst katında sessiz çalışma alanı bulunmaktadır. Her masada çoklu priz üniteleri, ergonomik sandalyeler ve misafirlerimize özel 500 Mbps yüksek hızlı fiber Wi-Fi bağlantısı ücretsizdir.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <span>Masa rezervasyonu ücretli mi?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-body">
+              Hayır, sitemizdeki İletişim & Rezervasyon sayfasından yapacağınız tüm masa ayırtma işlemleri tamamen ücretsizdir.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Müşteri Değerlendirmeleri Bölümü -->
+    <section class="section" style="background: rgba(45, 90, 67, 0.02);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Geri Bildirimler</span>
+          <h2 class="section-title">Kahveseverler Ne Diyor?</h2>
+          <p class="section-subtitle">Misafirlerimizin Aura Coffee deneyimleri.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <p class="testimonial-quote">
+              "Kendi hazırladıkları Cold Brew ve Yulaf Sütlü Flat White kesinlikle Moda'daki en kaliteli lezzet. Minimalist ve dingin tasarımı sayesinde saatlerce keyifle çalışabiliyorum."
+            </p>
+            <div class="testimonial-user">
+              <div class="user-avatar">EA</div>
+              <div class="user-details">
+                <h4>Elif Aydın</h4>
+                <div class="user-rating">★★★★★</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="testimonial-quote">
+              "Kruvasanların tereyağ kokusu sokaktan duyuluyor! Lotus Cheesecake ve V60 Etiyopya uyumu tek kelimeyle kusursuz. Baristalar son derece bilgili ve güler yüzlü."
+            </p>
+            <div class="testimonial-user">
+              <div class="user-avatar">BK</div>
+              <div class="user-details">
+                <h4>Burak Kaya</h4>
+                <div class="user-rating">★★★★★</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="testimonial-quote">
+              "Pet-friendly olması benim için çok büyük bir artı. Köpeğimle birlikte sakin bir hafta sonu sabahı kahve içmek için Kadıköy'deki bir numaralı adresimiz."
+            </p>
+            <div class="testimonial-user">
+              <div class="user-avatar">SD</div>
+              <div class="user-details">
+                <h4>Selin Demir</h4>
+                <div class="user-rating">★★★★★</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- YENİ BÖLÜM: Barista Atölyeleri & Etkinlikler (Workshop) -->
+    <section class="section" style="background: var(--accent-soft);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Atölye & Deneyim</span>
+          <h2 class="section-title">Aura Roastery Atölyeleri</h2>
+          <p class="section-subtitle">
+            Hafta sonları usta baristalarımız eşliğinde kahve demleme sırlarını öğrenin veya caz akşamlarımızda yeni tatlar keşfedin.
+          </p>
+        </div>
+
+        <div class="workshop-grid">
+          <article class="workshop-card">
+            <div class="workshop-date">
+              <span class="date-day">Her Cmt</span>
+              <span class="date-time">14:00 – 16:00</span>
+            </div>
+            <div class="workshop-content">
+              <span class="workshop-tag">Demleme Atölyesi</span>
+              <h3 class="workshop-title">V60 & Chemex El Demleme Sanatı</h3>
+              <p class="workshop-desc">
+                Su mineralitesi, döküş teknikleri, öğütüm kalınlığı ve tek köken kahvelerin asidite dengesini yakalama profillemesi.
+              </p>
+              <div class="workshop-meta">
+                <span>👥 Kontenjan: 8 Kişi</span>
+                <span class="workshop-price">350 ₺ / Kişi</span>
+              </div>
+              <a href="contact.html?note=V60+Demleme+Atolyesi" class="btn btn-outline btn-sm">Kayıt Ol ☕</a>
+            </div>
+          </article>
+
+          <article class="workshop-card">
+            <div class="workshop-date">
+              <span class="date-day">Her Paz</span>
+              <span class="date-time">15:30 – 18:00</span>
+            </div>
+            <div class="workshop-content">
+              <span class="workshop-tag">Ustalık Sınıfı</span>
+              <h3 class="workshop-title">Latte Art & Süt Köpürtme</h3>
+              <p class="workshop-desc">
+                Kusursuz mikro köpük oluşturma, pitcherdan döküş açıları, kalp ve lale desenleri oluşturma eğitimi.
+              </p>
+              <div class="workshop-meta">
+                <span>👥 Kontenjan: 6 Kişi</span>
+                <span class="workshop-price">450 ₺ / Kişi</span>
+              </div>
+              <a href="contact.html?note=Latte+Art+Egitimi" class="btn btn-outline btn-sm">Kayıt Ol 🎨</a>
+            </div>
+          </article>
+
+          <article class="workshop-card">
+            <div class="workshop-date">
+              <span class="date-day">Her Çar</span>
+              <span class="date-time">20:00 – 22:30</span>
+            </div>
+            <div class="workshop-content">
+              <span class="workshop-tag">Kültür & Müzik</span>
+              <h3 class="workshop-title">Akustik Caz & Kahve Tadım Gecesi</h3>
+              <p class="workshop-desc">
+                Canlı saksafon dinletisi eşliğinde Etiyopya, Ruanda ve Kolombiya hasatlarının çark tadımı (cupping).
+              </p>
+              <div class="workshop-meta">
+                <span>🎟️ Giriş: Ücretsiz</span>
+                <span class="workshop-price">Rezervasyonlu</span>
+              </div>
+              <a href="contact.html?note=Caz+Aksami+Rezervasyonu" class="btn btn-outline btn-sm">Masa Ayırt 🎷</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- YENİ BÖLÜM: Instagram & Topluluk Fotoğraf Galerisi -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">#AuraCoffeeModa</span>
+          <h2 class="section-title">Moda'dan Sıcak Kareler</h2>
+          <p class="section-subtitle">
+            Misafirlerimizin objektifinden Aura Coffee anları. Bizi Instagram'da etiketleyin, vitrinimizde yerinizi alın.
+          </p>
+        </div>
+
+        <div class="instagram-grid">
+          <div class="insta-item">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=500&q=80" alt="Aura Barista" loading="lazy">
+            <div class="insta-overlay">
+              <span>📷 @auracoffee</span>
+              <span>❤️ 342 Beğeni</span>
+            </div>
+          </div>
+          <div class="insta-item">
+            <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=500&q=80" alt="Latte Art" loading="lazy">
+            <div class="insta-overlay">
+              <span>📷 @kahvesever_moda</span>
+              <span>❤️ 518 Beğeni</span>
+            </div>
+          </div>
+          <div class="insta-item">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80" alt="Taze Kruvasan" loading="lazy">
+            <div class="insta-overlay">
+              <span>📷 @modalezzetleri</span>
+              <span>❤️ 294 Beğeni</span>
+            </div>
+          </div>
+          <div class="insta-item">
+            <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80" alt="Cold Brew" loading="lazy">
+            <div class="insta-overlay">
+              <span>📷 @kadikoyetkinlik</span>
+              <span>❤️ 412 Beğeni</span>
+            </div>
+          </div>
+          <div class="insta-item">
+            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=500&q=80" alt="San Sebastian" loading="lazy">
+            <div class="insta-overlay">
+              <span>📷 @sweetbites</span>
+              <span>❤️ 625 Beğeni</span>
+            </div>
+          </div>
+          <div class="insta-item">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=500&q=80" alt="V60 Demleme" loading="lazy">
+            <div class="insta-overlay">
+              <span>📷 @v60daily</span>
+              <span>❤️ 389 Beğeni</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ÖZELLEŞTİRME MODALI (Boyut & Süt) ==================== -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="customize-modal" role="dialog" aria-modal="true" aria-labelledby="modalProdTitle">
+      <div class="modal-header">
+        <h3>Lezzeti Özelleştir ☕</h3>
+        <button id="closeModal" class="close-modal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-prod-summary">
+          <img id="modalProdImg" src="" alt="Ürün" class="modal-prod-img">
+          <div>
+            <h4 id="modalProdTitle" style="font-size: 1.1rem; font-weight: 700;">Kahve</h4>
+            <div style="font-size: 0.88rem; color: var(--text-muted);">Başlangıç: <span id="modalBasePrice" style="font-weight: 700; color: var(--primary-color);">0 ₺</span></div>
+          </div>
+        </div>
+
+        <!-- Boyut Seçimi -->
+        <div class="opt-group">
+          <div class="opt-group-title">1. Bardak Boyutu Seçiniz:</div>
+          <div class="opt-chips">
+            <div class="opt-chip size-chip active" data-extra="0" data-name="Küçük Boy (Tall)">Küçük Boy (+0 ₺)</div>
+            <div class="opt-chip size-chip" data-extra="20" data-name="Orta Boy (Grande)">Orta Boy (+20 ₺)</div>
+            <div class="opt-chip size-chip" data-extra="35" data-name="Büyük Boy (Venti)">Büyük Boy (+35 ₺)</div>
+          </div>
+        </div>
+
+        <!-- Süt Tercihi (İçecekler için) -->
+        <div id="milkGroup" class="opt-group">
+          <div class="opt-group-title">2. Süt Tercihiniz:</div>
+          <div class="opt-chips">
+            <div class="opt-chip milk-chip active" data-extra="0" data-name="Standart Süt">Standart İnek Sütü (+0 ₺)</div>
+            <div class="opt-chip milk-chip" data-extra="25" data-name="Yulaf Sütü">Bitkisel Yulaf Sütü (+25 ₺)</div>
+            <div class="opt-chip milk-chip" data-extra="25" data-name="Badem Sütü">Doğal Badem Sütü (+25 ₺)</div>
+            <div class="opt-chip milk-chip" data-extra="10" data-name="Laktozsuz Süt">Laktozsuz Süt (+10 ₺)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Toplam Birim Fiyat:</div>
+          <div id="modalCalcPrice" class="modal-price-calc">0 ₺</div>
+        </div>
+        <button id="confirmCustomizeBtn" class="btn btn-primary">Sepete Ekle +</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Sepet Çekmecesi & Kupon Kodu ==================== -->
+  <div id="cartOverlay" class="cart-overlay"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Sipariş Sepeti">
+    <div class="cart-header">
+      <h3>Sipariş Sepetim 🛒</h3>
+      <button id="closeCart" class="close-cart" aria-label="Sepeti Kapat">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <!-- JavaScript ile doldurulacaktır -->
+    </div>
+    <div class="cart-footer">
+      <!-- Kupon Kodu Uygulama Alanı -->
+      <div class="coupon-box">
+        <input type="text" id="couponInput" class="coupon-input" placeholder="Kupon Kodu (Örn: Galatasaray26)">
+        <button id="applyCouponBtn" class="btn btn-outline coupon-btn">Uygula</button>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 6px;">
+        <span>Ara Toplam:</span>
+        <span id="cartSubtotal">0 ₺</span>
+      </div>
+
+      <div id="discountRow" class="discount-row" style="display: none;">
+        <span>İndirim Tutarı:</span>
+        <span id="discountAmount">-0 ₺</span>
+      </div>
+
+      <div class="cart-total-row">
+        <span>Ödenecek Tutar:</span>
+        <span id="cartTotal">0 ₺</span>
+      </div>
+
+      <button id="checkoutBtn" class="btn btn-primary" style="width: 100%;">
+        Siparişi Onayla ✨
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== Alt Bilgi (Footer) ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="color: #fff; margin-bottom: 12px;">
+            <span class="logo-icon">☕</span>
+            <span>Aura Coffee</span>
+          </div>
+          <p>
+            Özel kavrum kahve çekirdekleri, sıcak fırın lezzetleri ve samimi ortamıyla gününüze keyif katıyoruz.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link" title="Instagram" aria-label="Instagram">📸</a>
+            <a href="#" class="social-link" title="Twitter" aria-label="Twitter">🐦</a>
+            <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn">💼</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hızlı Bağlantılar</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="menu.html">Menü & Sipariş</a></li>
+            <li><a href="contact.html">İletişim & Rezervasyon</a></li>
+            <li><a href="images/index.html">Görsel Medya Kataloğu</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Çalışma Saatleri</h4>
+          <ul class="footer-links">
+            <li>Pzt - Cuma: 08:00 - 22:30</li>
+            <li>Cumartesi: 09:00 - 23:00</li>
+            <li>Pazar: 09:30 - 22:00</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Adres & İletişim</h4>
+          <ul class="footer-links">
+            <li>📍 Moda Cad. No: 42, Kadıköy / İstanbul</li>
+            <li>📞 (0212) 555 01 92</li>
+            <li>✉️ info@auracoffee.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Coffee & Roastery. MBLP213 Web Programlama Dönem Sonu Projesi &bull; Samet Şimşek (251030097). Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SİPARİŞ ONAY VE YAZDIRILABİLİR FİŞ MODALI ==================== -->
+  <div id="receiptOverlay" class="modal-overlay">
+    <div class="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+      <div class="receipt-header">
+        <div class="receipt-brand">
+          <span style="font-size: 2rem;">☕</span>
+          <div>
+            <h2 id="receiptTitle">Aura Coffee & Roastery</h2>
+            <p>Moda Cd. No:42, Kadıköy / İstanbul &bull; (0212) 555 01 92</p>
+          </div>
+        </div>
+        <button id="closeReceiptBtn" class="close-modal" aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="receipt-body">
+        <div class="receipt-badge-success">
+          <span>✓</span> Siparişiniz Başarıyla Alındı & Hazırlanıyor
+        </div>
+
+        <div class="receipt-meta">
+          <div>
+            <span style="display: block; font-size: 0.78rem; color: var(--text-muted);">Sipariş Kodu:</span>
+            <strong id="receiptOrderCode">#AURA-2026-8491</strong>
+          </div>
+          <div style="text-align: right;">
+            <span style="display: block; font-size: 0.78rem; color: var(--text-muted);">Tarih & Saat:</span>
+            <strong id="receiptDate">25.11.2026 14:30</strong>
+          </div>
+        </div>
+
+        <!-- Üye Sipariş ve Puan Bilgisi -->
+        <div id="receiptMemberRow" class="receipt-member-badge" style="display: none;">
+          <span>⭐ Aura Club Üyesi: <strong id="receiptMemberName">Kahve Sever</strong></span>
+          <span style="color: var(--secondary-color); font-weight: 700;">+<span id="receiptEarnedPoints">0</span> Kahve Puanı Kazanıldı! 🎉</span>
+        </div>
+
+        <div class="receipt-table-wrap">
+          <table class="receipt-table">
+            <thead>
+              <tr>
+                <th>Ürün</th>
+                <th>Özellik</th>
+                <th>Adet</th>
+                <th style="text-align: right;">Tutar</th>
+              </tr>
+            </thead>
+            <tbody id="receiptTableBody">
+              <!-- JavaScript ile doldurulur -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="receipt-summary">
+          <div class="receipt-row">
+            <span>Ara Toplam:</span>
+            <span id="receiptSubtotal">0 ₺</span>
+          </div>
+          <div id="receiptDiscountRow" class="receipt-row discount" style="display: none;">
+            <span>İndirim Tutarı (<span id="receiptCouponName">Galatasaray26</span>):</span>
+            <span id="receiptDiscount">-0 ₺</span>
+          </div>
+          <div class="receipt-row total">
+            <span>Ödenen Tutar:</span>
+            <span id="receiptTotal">0 ₺</span>
+          </div>
+        </div>
+
+        <div class="receipt-footer-note">
+          <p>Bizi tercih ettiğiniz için teşekkür ederiz! Afiyet olsun. ☕</p>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Fişinizi kaydederek siparişinizi teslim alırken baristamıza gösterebilirsiniz.</p>
+        </div>
+      </div>
+
+      <div class="receipt-actions no-print">
+        <button id="printReceiptBtn" class="btn btn-outline">
+          🖨️ Fişi Yazdır / PDF İndir
+        </button>
+        <button id="doneReceiptBtn" class="btn btn-primary">
+          Yeni Sipariş Ver ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== KULLANICI GİRİŞ & KAYIT OL MODALI (Aura Club) ==================== -->
+  <div id="authModalOverlay" class="modal-overlay">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Aura Club Kahve Kulübü ☕</h3>
+        <button id="closeAuthModal" class="close-modal" aria-label="Kapat">✕</button>
+      </div>
+
+      <!-- Hoş Geldin İndirimi Duyuru Bandı -->
+      <div class="auth-promo-banner">
+        <span class="auth-promo-icon">🎁</span>
+        <div>
+          <strong style="display: block; font-size: 0.92rem; color: var(--primary-color);">Yeni Üyelere Özel Fırsat!</strong>
+          <p style="font-size: 0.8rem; margin: 0; color: var(--text-muted);">
+            Hemen kayıt olun, ilk siparişinizde anında geçerli <strong>%20 Hoş Geldin İndirimi</strong> kazanın!
+          </p>
+        </div>
+      </div>
+
+      <!-- Giriş & Kayıt Tab Butonları -->
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab-btn active" type="button">Giriş Yap</button>
+        <button id="tabRegister" class="auth-tab-btn" type="button">Kayıt Ol ✨</button>
+      </div>
+
+      <!-- 1. Giriş Yap Formu -->
+      <form id="loginForm" class="auth-form active">
+        <div class="form-group">
+          <label for="loginEmail" class="form-label">E-Posta Adresi</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="ornek@mail.com" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Şifre</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Giriş Yap ☕</button>
+        <p class="auth-switch-text">
+          Henüz hesabınız yok mu? <a href="#" id="switchToRegister">Hemen Kayıt Olun & %20 İndirim Kazanın</a>
+        </p>
+      </form>
+
+      <!-- 2. Kayıt Ol Formu -->
+      <form id="registerForm" class="auth-form">
+        <div class="form-group">
+          <label for="regName" class="form-label">Ad Soyad</label>
+          <input type="text" id="regName" class="form-control" placeholder="Adınız Soyadınız" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmail" class="form-label">E-Posta Adresi</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="ornek@mail.com" required>
+        </div>
+        <div class="form-group">
+          <label for="regPhone" class="form-label">Telefon Numarası</label>
+          <input type="tel" id="regPhone" class="form-control" placeholder="0555 123 45 67">
+        </div>
+        <div class="form-group">
+          <label for="regPassword" class="form-label">Şifre Belirleyin (En az 6 karakter)</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Ücretsiz Kayıt Ol & %20 İndirimi Kap 🎉</button>
+        <p class="auth-switch-text">
+          Zaten üye misiniz? <a href="#" id="switchToLogin">Giriş Yapın</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sayfa Başına Dön Butonu -->
+  <button id="scrollTopBtn" class="scroll-top-btn" title="Sayfa Başına Dön" aria-label="Yukarı Çık">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

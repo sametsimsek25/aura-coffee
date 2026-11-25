@@ -1,0 +1,516 @@
+[
+  {
+    "id": "menu-1",
+    "title": "Klasik Espresso (Double Shot)",
+    "category": "sicak",
+    "desc": "Yoğun gövdeli, fındık rengi kadifemsi kremaya sahip %100 Arabica çift shot espresso.",
+    "price": 95,
+    "image": "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-2",
+    "title": "Single Espresso",
+    "category": "sicak",
+    "desc": "Günün hızlı başlangıcı için tek shot aromatik ve saf espresso özü.",
+    "price": 85,
+    "image": "https://images.unsplash.com/photo-1530174883092-c2a7aa3f1cfe?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-3",
+    "title": "Ristretto Double",
+    "category": "sicak",
+    "desc": "Daha az su ile kısa sürede çekilen, acılığı minimize edilmiş yoğun tatlı espresso çekimi.",
+    "price": 95,
+    "image": "https://images.unsplash.com/photo-1755602693920-0742987a3476?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-4",
+    "title": "Lungo",
+    "category": "sicak",
+    "desc": "Uzun çekim espresso; daha hafif gövde ve belirgin kahve asiditesi.",
+    "price": 95,
+    "image": "https://images.unsplash.com/photo-1558557019-051d86ef616f?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-5",
+    "title": "Espresso Macchiato",
+    "category": "sicak",
+    "desc": "Taze çift shot espresso üzerine kondurulan bir kaşık yoğun süt kreması.",
+    "price": 110,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/14/Caffe_macchiato.jpg"
+  },
+  {
+    "id": "menu-6",
+    "title": "Caffe Americano",
+    "category": "sicak",
+    "desc": "Sıcak su ile inceltilmiş çift shot espresso; filtre kahveye yakın zengin içim.",
+    "price": 120,
+    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-7",
+    "title": "Caffe Latte",
+    "category": "sicak",
+    "desc": "Özenle buharda mikro-köpürtülmüş taze süt ve zengin espresso lezzetinin pürüzsüz dengesi.",
+    "price": 135,
+    "image": "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-8",
+    "title": "Vanilyalı Latte",
+    "category": "sicak",
+    "desc": "Hakiki Madagaskar vanilya şurubu, taze espresso ve kadife dokulu sıcak süt.",
+    "price": 150,
+    "image": "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-9",
+    "title": "Fındıklı Latte",
+    "category": "sicak",
+    "desc": "Kavrulmuş fındık aroması ve yumuşak içimli sütün espresso ile enfes dengesi.",
+    "price": 150,
+    "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-10",
+    "title": "İtalyan Usulü Cappuccino",
+    "category": "sicak",
+    "desc": "Eşit oranda espresso, sıcak süt ve yoğun kıvamlı süt köpüğü; kakao serpiştirmeli.",
+    "price": 135,
+    "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-11",
+    "title": "Flat White",
+    "category": "sicak",
+    "desc": "Çift shot ristretto espresso üzerine dökülen ince mikro köpüklü sıcak süt.",
+    "price": 140,
+    "image": "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-12",
+    "title": "Karamel Macchiato",
+    "category": "sicak",
+    "desc": "Doğal vanilya şurubu, sıcak kadife süt ve yoğun espresso katmanları üzerine karamel sos.",
+    "price": 155,
+    "image": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-13",
+    "title": "Belçika Çikolatalı Caffe Mocha",
+    "category": "sicak",
+    "desc": "Eritilmiş gerçek Belçika bitter çikolatası, espresso ve buharda ısıtılmış süt.",
+    "price": 165,
+    "image": "https://images.unsplash.com/photo-1633997454676-cc8548ec1ae8?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-14",
+    "title": "White Chocolate Mocha",
+    "category": "sicak",
+    "desc": "Beyaz çikolata sosu, taze espresso ve köpürtülmüş süt; vanilyalı hafif krema ile.",
+    "price": 170,
+    "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-15",
+    "title": "Cortado",
+    "category": "sicak",
+    "desc": "İspanyol klasiği: Eşit miktarda espresso ve sıcak sütün asiditeyi kıran uyumu.",
+    "price": 120,
+    "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-16",
+    "title": "Günün Filtre Kahvesi",
+    "category": "sicak",
+    "desc": "Haftalık taze kavrulan Kolombiya Supremo çekirdeklerinden batch brew demleme.",
+    "price": 105,
+    "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-17",
+    "title": "V60 Manuel Demleme (Etiyopya)",
+    "category": "sicak",
+    "desc": "Yirgacheffe çekirdekleri; bergamot ve narenciye notaları içeren taze filtre el demlemesi.",
+    "price": 160,
+    "image": "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-18",
+    "title": "Chemex Özel Demleme (Guatemala)",
+    "category": "sicak",
+    "desc": "Kalın filtre kağıdıyla demlenen, çikolata ve fındık notalarına sahip berrak kahve.",
+    "price": 175,
+    "image": "https://images.unsplash.com/photo-1518832553480-cd0e625ed3e6?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-19",
+    "title": "Aeropress Yoğun Demleme",
+    "category": "sicak",
+    "desc": "Hava basıncıyla demlenen, gövdeli ve zengin aromalı modern demleme tekniği.",
+    "price": 155,
+    "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-20",
+    "title": "Közde Türk Kahvesi",
+    "category": "sicak",
+    "desc": "Geleneksel bakır cezvede ağır ağır pişirilen, bol köpüklü ve çifte kavrulmuş lokumlu.",
+    "price": 90,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/56/Turkish_coffee_in_Istanbul.jpg"
+  },
+  {
+    "id": "menu-21",
+    "title": "Cold Brew Özel Demleme (20 Saat)",
+    "category": "soguk",
+    "desc": "Buzlu suyla 20 saat damla damla yavaşça demlenmiş, son derece düşük asiditeli soğuk kahve.",
+    "price": 150,
+    "image": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-22",
+    "title": "Nitro Cold Brew",
+    "category": "soguk",
+    "desc": "Azot gazıyla zenginleştirilmiş, kadifemsi kremaya ve fıçı köpüğü dokusuna sahip soğuk kahve.",
+    "price": 170,
+    "image": "https://images.unsplash.com/photo-1785840428018-a0ee37020f5c?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-23",
+    "title": "Cold Brew Latte",
+    "category": "soguk",
+    "desc": "20 saat demlenmiş konsantre Cold Brew ve soğuk sütün ferahlatıcı hafif buluşması.",
+    "price": 160,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/Iced_Latte.jpg"
+  },
+  {
+    "id": "menu-24",
+    "title": "Iced Americano",
+    "category": "soguk",
+    "desc": "Buz küpleri ve soğuk suyun üzerine taze çekilmiş çift shot espresso; serinletici ve sert.",
+    "price": 120,
+    "image": "https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-25",
+    "title": "Iced Caffe Latte",
+    "category": "soguk",
+    "desc": "Bol buz, soğuk taze süt ve espresso katmanları; ferahlatıcı pürüzsüz içim.",
+    "price": 145,
+    "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-26",
+    "title": "Iced Karamel Macchiato",
+    "category": "soguk",
+    "desc": "Buzlu süt ve vanilya şurubu üzerine dökülen espresso ve yoğun karamel sos çizgileri.",
+    "price": 165,
+    "image": "https://images.unsplash.com/photo-1773064987645-bd4969f322a9?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-27",
+    "title": "Buzlu Karamel Frappe",
+    "category": "soguk",
+    "desc": "Buz, süt, espresso ve karamel şurubunun karıştırılarak krema ile taçlandırıldığı lezzet.",
+    "price": 175,
+    "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-28",
+    "title": "Buzlu Çikolata Mocha Frappe",
+    "category": "soguk",
+    "desc": "Belçika çikolatası sosu, espresso, süt ve buz harmanı; çikolata parçacıklı.",
+    "price": 180,
+    "image": "https://images.unsplash.com/photo-1551782450-40537687757d?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-29",
+    "title": "Iced White Chocolate Mocha",
+    "category": "soguk",
+    "desc": "Yoğun beyaz çikolata sosu, soğuk süt, buz ve çift shot espresso; tatlı ve kremsi.",
+    "price": 180,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c9/White_chocolate_mocha_coffee.jpg"
+  },
+  {
+    "id": "menu-30",
+    "title": "Affogato Al Caffe",
+    "category": "soguk",
+    "desc": "Hakiki Madagaskar vanilyalı gelato dondurması üzerine dökülen sıcak taze double espresso.",
+    "price": 155,
+    "image": "https://images.unsplash.com/photo-1612197127729-c623fa1d0360?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-31",
+    "title": "Japon Matcha Iced Latte",
+    "category": "soguk",
+    "desc": "Orijinal Uji serisi yeşil çay tozu, yulaf sütü ve buz; yüksek antioksidan ve zindelik kaynağı.",
+    "price": 185,
+    "image": "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-32",
+    "title": "Çilekli Buzlu Hibiscus Çayı",
+    "category": "soguk",
+    "desc": "Kafeinsiz doğal ebegümeci çayı, taze çilek püresi, nane yaprakları ve bol buz.",
+    "price": 135,
+    "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-33",
+    "title": "Şeftalili Soğuk Ev Yapımı Çay",
+    "category": "soguk",
+    "desc": "Taze demlenmiş siyah çay yaprakları, doğal şeftali özütü ve limon dilimleri.",
+    "price": 125,
+    "image": "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-34",
+    "title": "Taze Portakal & Zencefil Suyu",
+    "category": "soguk",
+    "desc": "Sipariş anında taze sıkılan portakal, zencefil kökü ve az miktarda nane.",
+    "price": 140,
+    "image": "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-35",
+    "title": "Naneli Ev Yapımı Limonata",
+    "category": "soguk",
+    "desc": "Geleneksel usulle hazırlanan, az şekerli ve bol ferahlatıcı naneli buzlu limonata.",
+    "price": 120,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/94/Mint_lemonade.jpg"
+  },
+  {
+    "id": "menu-36",
+    "title": "Orman Meyveli Milkshake",
+    "category": "soguk",
+    "desc": "Böğürtlen, frambuaz, taze süt ve dondurmanın kıvamlı karışımı; krema süslemesiyle.",
+    "price": 165,
+    "image": "https://images.unsplash.com/photo-1578499026669-d786fc5b872b?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-37",
+    "title": "San Sebastian Cheesecake",
+    "category": "tatli",
+    "desc": "İspanyol Bask usulü karamelize yanık üst tabaka, içi akışkan kremalı imza tatlımız.",
+    "price": 220,
+    "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-38",
+    "title": "Belçika Çikolatalı San Sebastian",
+    "category": "tatli",
+    "desc": "Akışkan Bask cheesecake üzerine eritilmiş sıcak Belçika sütlü çikolata şelalesi.",
+    "price": 240,
+    "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-39",
+    "title": "Lotus Biscoff Cheesecake",
+    "category": "tatli",
+    "desc": "Lotus karamelli bisküvi tabanı, ipeksi peynir dolgusu ve bol eritilmiş Lotus kreması kaplaması.",
+    "price": 235,
+    "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-40",
+    "title": "New York Usulü Çilekli Cheesecake",
+    "category": "tatli",
+    "desc": "Klasik fırınlanmış yoğun peynir kreması ve ev yapımı tane çilekli sos.",
+    "price": 225,
+    "image": "https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-41",
+    "title": "Belçika Çikolatalı Sıcak Brownie",
+    "category": "tatli",
+    "desc": "%70 bitter çikolatalı, cevizli fırından yeni çıkmış sıcak dilim; yanında vanilyalı dondurma.",
+    "price": 195,
+    "image": "https://images.unsplash.com/photo-1774873394237-aef55aa0fc5c?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-42",
+    "title": "Orijinal İtalyan Tiramisu",
+    "category": "tatli",
+    "desc": "Kendi kavurduğumuz espresso ile ıslatılmış savoiardi kedidili bisküvileri ve hakiki mascarpone kreması.",
+    "price": 210,
+    "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-43",
+    "title": "Fransız Tereyağlı Kruvasan",
+    "category": "tatli",
+    "desc": "Her sabah fırınımızda pişirilen, hakiki Fransız tereyağlı çıtır ve kat kat el açması kruvasan.",
+    "price": 135,
+    "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-44",
+    "title": "Badem Kremalı Kruvasan",
+    "category": "tatli",
+    "desc": "İçi zengin badem kreması dolgulu, üzeri pudra şekeri ve kavrulmuş file badem kaplamalı.",
+    "price": 165,
+    "image": "https://images.unsplash.com/photo-1654808991961-141a731f55db?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-45",
+    "title": "Pain au Chocolat (Çikolatalı Kruvasan)",
+    "category": "tatli",
+    "desc": "İçerisinde iki şerit fırınlanabilir bitter çikolata çubuğu barındıran kat kat tereyağlı hamur.",
+    "price": 150,
+    "image": "https://images.unsplash.com/photo-1681218424681-b4f8228ecea9?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-46",
+    "title": "Antep Fıstıklı Kruvasan Roll",
+    "category": "tatli",
+    "desc": "Dairesel sarılmış çıtır kruvasan rulosu; içi bol Antep fıstığı ezmesi dolgulu.",
+    "price": 195,
+    "image": "https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-47",
+    "title": "Havuçlu & Cevizli Tarçınlı Kek",
+    "category": "tatli",
+    "desc": "Taze rendelenmiş havuç, tarçın, bol ceviz içi ve üzerinde hafif labne peynirli krema (frosting).",
+    "price": 155,
+    "image": "https://images.unsplash.com/photo-1790410971452-99a937a24995?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-48",
+    "title": "Limonlu & Haşhaşlı İngiliz Keki",
+    "category": "tatli",
+    "desc": "Taze limon kabuğu rendesi, mavi haşhaş tohumları ve limon soslu yumuşacık kek dilimi.",
+    "price": 145,
+    "image": "https://images.unsplash.com/photo-1706799419648-98bc0334408c?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-49",
+    "title": "Muzlu & Fındıklı Magnolia",
+    "category": "tatli",
+    "desc": "İpeksi vanilyalı pastacı kreması, ezilmiş bisküvi katmanları ve taze muz dilimleri.",
+    "price": 175,
+    "image": "https://images.unsplash.com/photo-1763941172496-be092a6c1851?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-50",
+    "title": "Çilekli Taze Magnolia",
+    "category": "tatli",
+    "desc": "Kavanozda servis edilen hafif sütlü krema, tereyağlı bisküvi kırıntıları ve bol taze çilek.",
+    "price": 180,
+    "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-51",
+    "title": "Çift Çikolatalı Dev Cookie",
+    "category": "tatli",
+    "desc": "Dışı hafif kıtır, içi yumuşak ve akışkan bitter & sütlü çikolata parçalı New York kurabiyesi.",
+    "price": 110,
+    "image": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "menu-52",
+    "title": "Limonlu & İtalyan Merengli Tart",
+    "category": "tatli",
+    "desc": "Çıtır tereyağlı tart hamuru, ev yapımı kadife limon kreması ve üzerinde pürmüzle karamelize edilmiş İtalyan merengi.",
+    "price": 185,
+    "image": "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "hero-1",
+    "title": "Aura Roastery Barista Hero Görseli",
+    "category": "kurumsal",
+    "desc": "Ana sayfa karşılama (Hero) bölümünde kullanılan taze espresso çekimi görseli.",
+    "image": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80"
+  },
+  {
+    "id": "about-1",
+    "title": "Moda Butik Kafe İç Mekan Atmosferi",
+    "category": "kurumsal",
+    "desc": "Hakkımızda bölümünde kullanılan sıcak ve dingin kafe ambiyansı fotoğrafı.",
+    "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "about-2",
+    "title": "Taze Kahve Çekirdekleri & Kavrum",
+    "category": "kurumsal",
+    "desc": "Tek kökenli kahve çekirdeklerinin taze kavrum anını yansıtan görsel.",
+    "image": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "workshop-1",
+    "title": "Latte Art & Barista Atölyesi",
+    "category": "atolye",
+    "desc": "Barista eğitimi ve süt köpürtme sanatı atölyesi kapak fotoğrafı.",
+    "image": "https://images.unsplash.com/photo-1534432182912-63863115e106?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "workshop-2",
+    "title": "V60 & Chemex Demleme Teknikleri",
+    "category": "atolye",
+    "desc": "Manuel üçüncü nesil pour-over demleme atölyesi tanıtım görseli.",
+    "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "workshop-3",
+    "title": "Evde Nitelikli Kahve Kavurma",
+    "category": "atolye",
+    "desc": "Yeşil çekirdek profilleri ve kavurma dereceleri atölyesi görseli.",
+    "image": "https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    "id": "insta-1",
+    "title": "Instagram #1: Kadife Flat White Fincanı",
+    "category": "instagram",
+    "desc": "Moda şubesinde barista masasında çekilen latte art fincan karesi.",
+    "image": "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    "id": "insta-2",
+    "title": "Instagram #2: Soğuk Cold Brew Bardağı",
+    "category": "instagram",
+    "desc": "16 saat buzlu damlama yöntemiyle hazırlanan cold brew anı.",
+    "image": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    "id": "insta-3",
+    "title": "Instagram #3: Çilekli Tart & Kahve Uyumu",
+    "category": "instagram",
+    "desc": "Fırından yeni çıkan taze çilekli tart ve filtre kahve sunumu.",
+    "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    "id": "insta-4",
+    "title": "Instagram #4: Çalışma Masası & Laptop Keyfi",
+    "category": "instagram",
+    "desc": "Hızlı Wi-Fi ve prizli masalarda üretken kahve molası.",
+    "image": "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    "id": "insta-5",
+    "title": "Instagram #5: Taze Espresso Akışı (Crema)",
+    "category": "instagram",
+    "desc": "Portafiltreden süzülen altın sarısı yoğun espresso kreması.",
+    "image": "https://images.unsplash.com/photo-1509785307050-d4066910ec1e?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    "id": "insta-6",
+    "title": "Instagram #6: San Sebastian Cheesecake Dilimi",
+    "category": "instagram",
+    "desc": "Akışkan iç kıvamı ve yanık karamel kabuğuyla ünlü tatlımız.",
+    "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    "id": "vector-1",
+    "title": "Aura Coffee Kurumsal Logo (SVG)",
+    "category": "kurumsal",
+    "desc": "Sıcak karamel ve espresso tonlarında özel vektörel amblem.",
+    "image": "logo.svg"
+  },
+  {
+    "id": "vector-2",
+    "title": "Nitelikli Kahve Çekirdekleri İkonu (SVG)",
+    "category": "kurumsal",
+    "desc": "Kavrulmuş Arabica çekirdeklerini temsil eden vektörel çizim.",
+    "image": "coffee-beans.svg"
+  }
+]

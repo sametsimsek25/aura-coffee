@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <g fill="#7b4324">
+    <!-- Çekirdek 1 -->
+    <ellipse cx="45" cy="55" rx="25" ry="35" transform="rotate(-25 45 55)"/>
+    <path d="M 45 22 Q 40 55, 45 88" stroke="#fbf7f2" stroke-width="3" fill="none" transform="rotate(-25 45 55)"/>
+    <!-- Çekirdek 2 -->
+    <ellipse cx="78" cy="65" rx="22" ry="30" transform="rotate(35 78 65)" fill="#542e17"/>
+    <path d="M 78 37 Q 82 65, 78 93" stroke="#fbf7f2" stroke-width="3" fill="none" transform="rotate(35 78 65)"/>
+  </g>
+</svg>
